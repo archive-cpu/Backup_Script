@@ -1,0 +1,17 @@
+#! /bin/bash
+
+DIRECTORY="Documents"
+BACKUPS="$HOME/backups"
+
+mkdir -p "$BACKUPS"
+
+LOG="$BACKUPS/${DIRECTORY}_$(date +%Y%m%d_%H%M%S).tar.gz"
+
+if tar -czf "$LOG" -C "$HOME" "$DIRECTORY"; then 
+    STATUS="Success"
+else
+    STATUS="Failed"
+	rm -f "$LOG"
+fi
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') $STATUS $LOG" >> "$BACKUPS/backup.log"
